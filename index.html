@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER SNAKE - Neon Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Start Screen -->
+    <div id="startScreen" class="screen active">
+        <div class="screen-content glass-panel">
+            <h1 class="glitch" data-text="CYBER SNAKE">CYBER SNAKE</h1>
+            <p class="subtitle">Navigate the neon grid. Consume. Evolve. Dominate.</p>
+            <div class="game-stats">
+                <div class="stat-item">
+                    <span class="stat-label">MODE:</span>
+                    <span class="stat-value">INFINITE</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">OBSTACLES:</span>
+                    <span class="stat-value">ACTIVE</span>
+                </div>
+            </div>
+            <button id="startBtn" class="neon-btn">SELECT DIFFICULTY</button>
+            <button id="leaderboardBtn" class="neon-btn secondary">LEADERBOARD</button>
+        </div>
+    </div>
+
+    <!-- Difficulty Selection Screen -->
+    <div id="difficultyScreen" class="screen">
+        <div class="screen-content glass-panel">
+            <h1 class="glitch" data-text="SELECT DIFFICULTY">SELECT DIFFICULTY</h1>
+            <p class="subtitle">Choose your challenge level</p>
+            <div class="difficulty-grid">
+                <button class="difficulty-btn" data-difficulty="easy">
+                    <div class="difficulty-title">EASY</div>
+                    <div class="difficulty-desc">Slow & Steady</div>
+                    <div class="difficulty-stats">1x Speed • No Obstacles</div>
+                </button>
+                <button class="difficulty-btn" data-difficulty="normal">
+                    <div class="difficulty-title">NORMAL</div>
+                    <div class="difficulty-desc">Balanced Challenge</div>
+                    <div class="difficulty-stats">1.5x Speed • Few Obstacles</div>
+                </button>
+                <button class="difficulty-btn" data-difficulty="hard">
+                    <div class="difficulty-title">HARD</div>
+                    <div class="difficulty-desc">Extreme Speed</div>
+                    <div class="difficulty-stats">2x Speed • Many Obstacles</div>
+                </button>
+                <button class="difficulty-btn" data-difficulty="insane">
+                    <div class="difficulty-title">INSANE</div>
+                    <div class="difficulty-desc">Unforgiving Chaos</div>
+                    <div class="difficulty-stats">2.5x Speed • Dense Obstacles</div>
+                </button>
+            </div>
+            <button id="backToDifficultyBtn" class="neon-btn secondary" style="margin-top: 20px;">BACK</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="screen">
+        <div class="game-header">
+            <div class="header-item">
+                <span class="label">SCORE</span>
+                <span id="score" class="value neon-text">0</span>
+            </div>
+            <div class="header-item">
+                <span class="label">LEVEL</span>
+                <span id="level" class="value neon-text">1</span>
+            </div>
+            <div class="header-item">
+                <span class="label">SPEED</span>
+                <span id="speed" class="value neon-text">1x</span>
+            </div>
+        </div>
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+        <div class="game-stats-row">
+            <div class="stat-mini">
+                <span class="label">DIFFICULTY</span>
+                <span id="difficultyDisplay" class="value neon-text">NORMAL</span>
+            </div>
+            <div class="stat-mini">
+                <span class="label">COMBO</span>
+                <span id="combo" class="value neon-text">0x</span>
+            </div>
+            <div class="stat-mini">
+                <span class="label">OBSTACLES</span>
+                <span id="obstacleCount" class="value neon-text">0</span>
+            </div>
+        </div>
+        <div class="game-controls">
+            <p class="control-text">Use ARROW KEYS or WASD to move</p>
+            <button id="pauseBtn" class="neon-btn small">PAUSE</button>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="gameOverScreen" class="screen">
+        <div class="screen-content glass-panel">
+            <h1 class="glitch" data-text="GAME OVER">GAME OVER</h1>
+            <div class="game-over-stats">
+                <div class="stat-box">
+                    <span class="stat-label">FINAL SCORE</span>
+                    <span id="finalScore" class="stat-number">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">LEVEL REACHED</span>
+                    <span id="finalLevel" class="stat-number">1</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">FOOD CONSUMED</span>
+                    <span id="foodConsumed" class="stat-number">0</span>
+                </div>
+            </div>
+            <div id="newRecordMessage" class="new-record" style="display: none;">
+                ⚡ NEW RECORD! ⚡
+            </div>
+            <button id="restartBtn" class="neon-btn">RESTART</button>
+            <button id="backToMenuBtn" class="neon-btn secondary">BACK TO MENU</button>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div id="leaderboardScreen" class="screen">
+        <div class="screen-content glass-panel">
+            <h1 class="glitch" data-text="LEADERBOARD">LEADERBOARD</h1>
+            <div id="leaderboardContent" class="leaderboard-list">
+                <p class="empty-message">No scores yet. Start playing!</p>
+            </div>
+            <button id="closeLeaderboardBtn" class="neon-btn">BACK</button>
+        </div>
+    </div>
+
+    <!-- Pause Overlay -->
+    <div id="pauseOverlay" class="pause-overlay glass-panel">
+        <h2>PAUSED</h2>
+        <p>Press SPACE or click RESUME to continue</p>
+        <button id="resumeBtn" class="neon-btn">RESUME</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

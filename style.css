@@ -1,0 +1,608 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-neon: #00ff88;
+    --secondary-neon: #ff006e;
+    --tertiary-neon: #00d9ff;
+    --dark-bg: #0a0e27;
+    --darker-bg: #050812;
+    --grid-color: #1a1f3a;
+    --text-primary: #e0e0ff;
+    --text-secondary: #a0a0cc;
+    --glass-alpha: 0.1;
+    --glass-backdrop: blur(10px);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ==================== SCREEN MANAGEMENT ==================== */
+.screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.screen.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* ==================== GLASS MORPHISM ==================== */
+.glass-panel {
+    background: rgba(10, 14, 39, 0.3);
+    backdrop-filter: var(--glass-backdrop);
+    -webkit-backdrop-filter: var(--glass-backdrop);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 12px;
+    padding: 40px;
+    box-shadow: 0 8px 32px rgba(0, 255, 136, 0.1), 0 0 20px rgba(255, 0, 110, 0.05);
+    position: relative;
+}
+
+.glass-panel::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary-neon), transparent);
+    opacity: 0.5;
+}
+
+/* ==================== GLITCH EFFECT ==================== */
+.glitch {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: var(--primary-neon);
+    text-shadow: 
+        0 0 10px var(--primary-neon),
+        0 0 20px rgba(0, 255, 136, 0.6),
+        0 0 40px rgba(0, 255, 136, 0.3),
+        -2px 2px 0px var(--secondary-neon),
+        2px -2px 0px var(--tertiary-neon);
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.8;
+}
+
+.glitch::before {
+    animation: glitch-anim 2s infinite;
+    color: var(--secondary-neon);
+    z-index: -1;
+    text-shadow: -2px 0px var(--secondary-neon);
+}
+
+.glitch::after {
+    animation: glitch-anim-reverse 2s infinite;
+    color: var(--tertiary-neon);
+    z-index: -2;
+    text-shadow: 2px 0px var(--tertiary-neon);
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip-path: rect(0px, 9999px, 0px, 0px);
+    }
+    25% {
+        clip-path: rect(20px, 9999px, 60px, 0px);
+    }
+    50% {
+        clip-path: rect(10px, 9999px, 40px, 0px);
+    }
+    75% {
+        clip-path: rect(30px, 9999px, 70px, 0px);
+    }
+    100% {
+        clip-path: rect(0px, 9999px, 0px, 0px);
+    }
+}
+
+@keyframes glitch-anim-reverse {
+    0% {
+        clip-path: rect(0px, 0px, 9999px, 0px);
+    }
+    25% {
+        clip-path: rect(60px, 9999px, 20px, 0px);
+    }
+    50% {
+        clip-path: rect(40px, 9999px, 10px, 0px);
+    }
+    75% {
+        clip-path: rect(70px, 9999px, 30px, 0px);
+    }
+    100% {
+        clip-path: rect(0px, 0px, 9999px, 0px);
+    }
+}
+
+@keyframes canvas-glitch {
+    0% {
+        filter: hue-rotate(0deg) brightness(1) shift(0px);
+    }
+    20% {
+        filter: hue-rotate(30deg) brightness(1.2) shift(2px);
+    }
+    40% {
+        filter: hue-rotate(-30deg) brightness(0.9) shift(-2px);
+    }
+    60% {
+        filter: hue-rotate(60deg) brightness(1.1) shift(1px);
+    }
+    100% {
+        filter: hue-rotate(0deg) brightness(1) shift(0px);
+    }
+}
+
+/* ==================== START SCREEN ==================== */
+.screen-content {
+    text-align: center;
+    max-width: 500px;
+    width: 90%;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    padding: 20px 0;
+    border-top: 1px solid rgba(0, 255, 136, 0.2);
+    border-bottom: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    color: var(--tertiary-neon);
+    font-weight: 700;
+    text-shadow: 0 0 10px var(--tertiary-neon);
+}
+
+/* ==================== BUTTONS ==================== */
+.neon-btn {
+    background: transparent;
+    border: 2px solid var(--primary-neon);
+    color: var(--primary-neon);
+    padding: 12px 30px;
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin: 10px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+    letter-spacing: 2px;
+    position: relative;
+    overflow: hidden;
+}
+
+.neon-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-neon);
+    z-index: -1;
+    transition: left 0.3s ease;
+}
+
+.neon-btn:hover {
+    color: var(--darker-bg);
+    text-shadow: 0 0 10px var(--primary-neon);
+    box-shadow: 0 0 20px var(--primary-neon), inset 0 0 20px rgba(0, 255, 136, 0.3);
+}
+
+.neon-btn:hover::before {
+    left: 0;
+}
+
+.neon-btn.secondary {
+    border-color: var(--secondary-neon);
+    color: var(--secondary-neon);
+    box-shadow: 0 0 10px rgba(255, 0, 110, 0.3);
+}
+
+.neon-btn.secondary::before {
+    background: var(--secondary-neon);
+}
+
+.neon-btn.small {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    margin: 5px;
+}
+
+/* ==================== GAME SCREEN ==================== */
+#gameScreen {
+    flex-direction: column;
+    gap: 20px;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+    background: rgba(10, 14, 39, 0.2);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+}
+
+.game-stats-row {
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    max-width: 800px;
+    padding: 15px;
+    background: rgba(10, 14, 39, 0.2);
+    border: 1px solid rgba(255, 0, 110, 0.2);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    gap: 20px;
+}
+
+.stat-mini {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.header-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.neon-text {
+    color: var(--primary-neon);
+    text-shadow: 0 0 10px var(--primary-neon);
+}
+
+#gameCanvas {
+    border: 2px solid var(--primary-neon);
+    background: var(--darker-bg);
+    box-shadow: 0 0 20px var(--primary-neon), 0 0 40px rgba(0, 255, 136, 0.3);
+    border-radius: 4px;
+    display: block;
+}
+
+.game-controls {
+    text-align: center;
+}
+
+.control-text {
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+/* ==================== DIFFICULTY SELECTION ==================== */
+.difficulty-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.difficulty-btn {
+    background: rgba(0, 255, 136, 0.05);
+    border: 2px solid var(--primary-neon);
+    color: var(--text-primary);
+    padding: 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.difficulty-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--primary-neon);
+    opacity: 0.1;
+    z-index: -1;
+    transition: left 0.3s ease;
+}
+
+.difficulty-btn:hover {
+    border-color: var(--tertiary-neon);
+    box-shadow: 0 0 20px var(--primary-neon);
+    transform: translateY(-5px);
+}
+
+.difficulty-btn:hover::before {
+    left: 0;
+}
+
+.difficulty-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-neon);
+    text-shadow: 0 0 10px var(--primary-neon);
+}
+
+.difficulty-desc {
+    font-size: 0.9rem;
+    color: var(--tertiary-neon);
+}
+
+.difficulty-stats {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+}
+    display: flex;
+    justify-content: space-around;
+    margin: 30px 0;
+    gap: 15px;
+}
+
+.stat-box {
+    flex: 1;
+    padding: 15px;
+    background: rgba(0, 255, 136, 0.05);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-number {
+    font-size: 2rem;
+    color: var(--tertiary-neon);
+    font-weight: 900;
+    text-shadow: 0 0 10px var(--tertiary-neon);
+}
+
+.new-record {
+    font-size: 1.5rem;
+    color: var(--secondary-neon);
+    font-weight: 900;
+    margin: 20px 0;
+    text-shadow: 0 0 15px var(--secondary-neon);
+    animation: pulse-neon 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse-neon {
+    0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 15px var(--secondary-neon);
+    }
+    50% {
+        opacity: 0.7;
+        text-shadow: 0 0 5px var(--secondary-neon);
+    }
+}
+
+/* ==================== LEADERBOARD SCREEN ==================== */
+.leaderboard-list {
+    margin: 30px 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.leaderboard-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    margin: 10px 0;
+    background: rgba(0, 255, 136, 0.05);
+    border-left: 3px solid var(--primary-neon);
+    border-radius: 4px;
+    animation: slide-in 0.3s ease;
+}
+
+@keyframes slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.rank {
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--secondary-neon);
+    min-width: 40px;
+    text-shadow: 0 0 10px var(--secondary-neon);
+}
+
+.score-info {
+    flex: 1;
+    margin-left: 20px;
+}
+
+.player-name {
+    color: var(--primary-neon);
+    font-weight: 700;
+}
+
+.score-value {
+    color: var(--tertiary-neon);
+    font-size: 1.3rem;
+    font-weight: 900;
+    text-shadow: 0 0 10px var(--tertiary-neon);
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--text-secondary);
+    padding: 40px 20px;
+    font-size: 1.1rem;
+}
+
+/* ==================== PAUSE OVERLAY ==================== */
+.pause-overlay {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 40px;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 1000;
+    min-width: 300px;
+}
+
+.pause-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.pause-overlay h2 {
+    font-size: 2.5rem;
+    color: var(--primary-neon);
+    text-shadow: 0 0 15px var(--primary-neon);
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+}
+
+.pause-overlay p {
+    color: var(--text-secondary);
+    margin-bottom: 25px;
+    font-size: 1rem;
+}
+
+/* ==================== SCROLLBAR STYLING ==================== */
+.leaderboard-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.leaderboard-list::-webkit-scrollbar-track {
+    background: rgba(0, 255, 136, 0.1);
+    border-radius: 4px;
+}
+
+.leaderboard-list::-webkit-scrollbar-thumb {
+    background: var(--primary-neon);
+    border-radius: 4px;
+    box-shadow: 0 0 10px var(--primary-neon);
+}
+
+.leaderboard-list::-webkit-scrollbar-thumb:hover {
+    background: var(--secondary-neon);
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 900px) {
+    #gameCanvas {
+        max-width: 90vw;
+        height: auto;
+    }
+
+    .glitch {
+        font-size: 2.5rem;
+        letter-spacing: 2px;
+    }
+
+    .screen-content {
+        padding: 20px;
+    }
+
+    .game-over-stats {
+        flex-direction: column;
+    }
+
+    .game-header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
